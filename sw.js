@@ -1,12 +1,19 @@
-const version = "danil-mountain-v3";
+const version = "danil-mountain-v4";
 self.oninstall = (e) =>
   e.waitUntil(
     (async () => {
       const c = await caches.open(version);
       await c.addAll(
-        ["./", "index.html", "core.js", "app.js", "style.css", "ink.js"].map(
-          (u) => new Request(u, { cache: "reload" }),
-        ),
+        [
+          "./",
+          "index.html",
+          "core.js",
+          "app.js",
+          "sounds.js",
+          "journey.js",
+          "style.css",
+          "ink.js",
+        ].map((u) => new Request(u, { cache: "reload" })),
       );
       await self.skipWaiting();
     })(),

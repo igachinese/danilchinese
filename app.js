@@ -114,8 +114,16 @@ function results(report = false) {
     ". Письмо — " +
     label("ink") +
     ".</p>";
+  if (s.artStart || s.artEnd)
+    summary +=
+      "<p>Произношение s и sh. Сначала — " +
+      label("artStart") +
+      ". После игры — " +
+      label("artEnd") +
+      ".</p>";
   let fields = [
     ["note1", "Первая попытка"],
+    ...(s.artNote ? [["artNote", "Наблюдения за звуками"]] : []),
     ["note7", "Что получилось в классе"],
     ["note8", "Как получилось на природе"],
     ["win", "Сильные стороны и фразы, которые Даня использовал"],
@@ -163,10 +171,12 @@ function results(report = false) {
   );
 }
 function page() {
+  if (n === 10) return soundGame();
   if (route === "home") return homePage();
   if (route === "words")
     return (
       "<section><h2>Мой словарь</h2><p>Нажми на слово, чтобы услышать его.</p>" +
+      link(10, "Лаборатория звуков", "btn") +
       words(keys.slice(0, 13), true) +
       details("Тренировка четырёх тонов", words(keys.slice(13), true)) +
       "</section>"
@@ -184,8 +194,8 @@ function page() {
       hero(false) +
       details(
         "Разминка • до звонка",
-        "Сосчитай кисти от одного до трёх. Поздоровайся с пандой так, будто сейчас вечер." +
-          words(["one", "two", "three", "evening"]),
+        "Покажи любимое число на пальцах. Поздоровайся с пандой так, будто сейчас вечер." +
+          details("Проверить после ответа", words(["one", "two", "evening"])),
       )
     );
   if ([1, 4, 7, 8].includes(n)) return cinema();
@@ -255,7 +265,13 @@ function render() {
   dialog.close();
   round = miss = 0;
   route = location.hash.slice(1) || "home";
-  n = /^[0-9]$/.test(route) ? +route : -1;
+  n =
+    route === "10" || route === "sounds"
+      ? 10
+      : /^[0-9]$/.test(route)
+        ? +route
+        : -1;
+  const pos = order.indexOf(n);
   if (n >= 0) {
     s.page = n;
     save();
@@ -264,8 +280,8 @@ function render() {
   $("nav").innerHTML =
     n >= 0
       ? "<small>" +
-        (n + 1) +
-        " из 10</small>" +
+        (pos + 1) +
+        " из 11</small>" +
         b("Главы", "menu()") +
         link("words", "Словарь")
       : link(s.page || 0, "Урок 1") +
@@ -274,10 +290,10 @@ function render() {
   main.innerHTML =
     (n >= 0
       ? '<div class="rail">' +
-        titles
+        order
           .map(
-            (t, i) =>
-              `<a href="#${i}" title="${t}" aria-label="${t}" class="${i === n ? "at" : ""}"></a>`,
+            (i) =>
+              `<a href="#${i}" title="${titles[i]}" aria-label="${titles[i]}" class="${i === n ? "at" : ""}"></a>`,
           )
           .join("") +
         "</div>"
@@ -286,9 +302,17 @@ function render() {
   if (s["seen" + n] && $("#after")) afterFilm();
   $("footer").innerHTML =
     n >= 0
-      ? link(n ? n - 1 : "home", n ? "Назад" : "В кабинет") +
-        (n > 0 && n < 9
-          ? link(n + 1, n === 8 ? "Мой результат" : "Дальше", "btn primary")
+      ? link(n ? order[pos - 1] : "home", n ? "Назад" : "В кабинет") +
+        (n > 0 && n !== 9
+          ? link(
+              order[pos + 1],
+              n === 8
+                ? "Мой результат"
+                : n === 10
+                  ? "Перейти к командам"
+                  : "Дальше",
+              "btn primary",
+            )
           : n === 9
             ? link("home", "В кабинет")
             : "")
