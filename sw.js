@@ -1,4 +1,4 @@
-const version = "danil-mountain-v4";
+const version = "danil-mountain-v5";
 self.oninstall = (e) =>
   e.waitUntil(
     (async () => {

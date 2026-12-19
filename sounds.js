@@ -256,7 +256,7 @@ function soundGame() {
           "goBrush(" + (i + 1) + ")",
           "primary",
         )
-      : link(2, "К командам учителя", "btn primary")) +
+      : link(2, "К игре «Три сигнала»", "btn primary")) +
     "</div></section>"
   );
 }
