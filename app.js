@@ -172,7 +172,7 @@ function results(report = false) {
 }
 function page() {
   if (n === 10) return soundGame();
-  if (route === "home") return homePage();
+  if (route === "cafe") return cafeView();
   if (route === "words")
     return (
       "<section><h2>Мой словарь</h2><p>Нажми на слово, чтобы услышать его.</p>" +
@@ -265,6 +265,14 @@ function render() {
   dialog.close();
   round = miss = 0;
   route = location.hash.slice(1) || "home";
+  const board = deskRoutes.includes(route);
+  document.body.classList.toggle("board", board);
+  if (board) {
+    n = -1;
+    main.innerHTML = deskView();
+    window.scrollTo(0, 0);
+    return;
+  }
   n =
     route === "10" || route === "sounds"
       ? 10
@@ -275,8 +283,10 @@ function render() {
   if (n >= 0) {
     s.page = n;
     save();
-  } else if (!["home", "words", "game", "report"].includes(route))
-    route = "home";
+  } else if (!["home", "words", "game", "report", "cafe"].includes(route)) {
+    location.replace("#home");
+    return;
+  }
   $("nav").innerHTML =
     n >= 0
       ? "<small>" +
@@ -284,7 +294,7 @@ function render() {
         " из 11</small>" +
         b("Главы", "menu()") +
         link("words", "Словарь")
-      : link(s.page || 0, "Урок 1") +
+      : link(0, "Урок 1") +
         link("words", "Словарь") +
         link("game", "Игра дома");
   main.innerHTML =
@@ -298,6 +308,7 @@ function render() {
           .join("") +
         "</div>"
       : "") + page();
+  if (route === "cafe") bindCafe();
   if (n === 5) bindInk();
   if (s["seen" + n] && $("#after")) afterFilm();
   $("footer").innerHTML =
@@ -318,7 +329,10 @@ function render() {
             : "")
       : route === "home"
         ? ""
-        : link("home", "В кабинет") + link(s.page || 0, "К уроку", "btn");
+        : link("home", "В кабинет") +
+          (route === "cafe"
+            ? link("library", "Слова из школы", "btn")
+            : link(s.page || 0, "К уроку", "btn"));
   window.scrollTo(0, 0);
 }
 $("#full").onclick = async () => {

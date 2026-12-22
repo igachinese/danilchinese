@@ -138,26 +138,6 @@ function stopFilm() {
 function hero(home) {
   return `<div class="hero" style="background-image:linear-gradient(${innerWidth < 621 ? "0deg" : "90deg"},#092d30f5 0%,#103636be 36%,transparent 75%),url('${file("4.webp")}')"><div><p>${home ? "Китайский язык" : "Урок 1"}</p><h1>${home ? "Привет, Даня!" : "Гора в альбоме"}</h1><p>${home ? "Сегодня в школе рисования тебя ждёт панда. Поможешь ей понять учительницу?" : "У панды есть кисти и бумага. Что скажет учительница перед началом урока?"}</p>${link(home ? s.page || 0 : 1, home ? (s.page ? "Продолжить урок" : "Открыть урок 1") : "Войти в класс", "btn primary")}</div></div>`;
 }
-function homePage() {
-  return (
-    hero(true) +
-    '<div class="links">' +
-    [
-      ["0", 1, "Гора в альбоме", "Урок 1"],
-      ["words", 2, "Мой словарь", "Слушай и повторяй"],
-      ["game", 3, "Игра дома", "5–7 минут"],
-    ]
-      .map(([h, i, t, d]) =>
-        link(h, img(i) + "<div>" + t + "<small>" + d + "</small></div>"),
-      )
-      .join("") +
-    "</div>" +
-    details(
-      "История занятий",
-      "Проведённых занятий пока нет. Урок 1 подготовлен.",
-    )
-  );
-}
 function menu() {
   stopFilm();
   $("article").innerHTML =

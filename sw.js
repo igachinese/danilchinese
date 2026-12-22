@@ -1,4 +1,4 @@
-const version = "danil-mountain-v5";
+const version = "danil-mountain-v6";
 self.oninstall = (e) =>
   e.waitUntil(
     (async () => {
@@ -13,6 +13,14 @@ self.oninstall = (e) =>
           "journey.js",
           "style.css",
           "ink.js",
+          "desk.js",
+          "cafe.js",
+          "desk.css",
+          "terrace.webp",
+          "latin600.woff2",
+          "latin800.woff2",
+          "cyrillic600.woff2",
+          "cyrillic800.woff2",
         ].map((u) => new Request(u, { cache: "reload" })),
       );
       await self.skipWaiting();
